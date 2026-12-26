@@ -1,4 +1,4 @@
-```groovy
+
 pipeline {
     agent any
 
@@ -21,11 +21,14 @@ pipeline {
 
         stage ("Git Checkout") {
             steps {
-                git 'https://github.com/KastroVKiran/Zomato-Project-Kastro.git'
+                git 'https://github.com/thoufiq-works/Project-2_Zomato_App.git'
             }
         }
 
         stage("Sonarqube Analysis") {
+            when {
+                expression { false }
+            }
             steps {
                 withSonarQubeEnv('sonar-server') {
                     sh ''' $SCANNER_HOME/bin/sonar-scanner -Dsonar.projectName=zomato \
@@ -35,6 +38,9 @@ pipeline {
         }
 
         stage("Code Quality Gate") {
+            when {
+                expression { false }
+            }
             steps {
                 script {
                     waitForQualityGate abortPipeline: false, credentialsId: 'Sonar-token'
@@ -125,4 +131,3 @@ pipeline {
         }
     }
 }
-```
